@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algoritme Biològic Total — Home, Dona i Amor Sexual</title>
+  <style>
+    /* =========================================================================
+       ESTILS AUTOCONTINGUTS (SENSE DEPENDÈNCIES EXTERNES PER GARANTIR ARRUNCADA)
+       ========================================================================= */
+    :root {
+      --bg-deep: #04060d;
+      --bg-panel: rgba(11, 16, 30, 0.88);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --rose: #fb7185;
+      --fuchsia: #e879f9;
+      --amber: #fbbf24;
+      --emerald: #34d399;
+      --violet: #a78bfa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* Barra superior */
+    header {
+      width: 100%;
+      background: rgba(6, 10, 20, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(232, 121, 249, 0.25), rgba(251, 113, 133, 0.2));
+      border: 1px solid rgba(232, 121, 249, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--fuchsia);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand p {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .engine-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      animation: pulseDot 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .equation-pill {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-audio {
+      background: linear-gradient(135deg, rgba(232, 121, 249, 0.18), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(232, 121, 249, 0.45);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-audio:hover {
+      background: linear-gradient(135deg, rgba(232, 121, 249, 0.3), rgba(56, 189, 248, 0.28));
+      transform: translateY(-1px);
+    }
+
+    .btn-audio.active {
+      border-color: #34d399;
+      background: rgba(16, 185, 129, 0.22);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.25);
+    }
+
+    /* Layout principal de 3 columnes adaptables */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 300px 1fr 330px;
+      gap: 12px;
+    }
+
+    @media (max-width: 1180px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      .col-canvas {
+        order: 1;
+      }
+      .col-controls {
+        order: 2;
+      }
+      .col-code {
+        order: 3;
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 8px;
+    }
+
+    .panel-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #cbd5e1;
+    }
+
+    /* Sliders */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+
+    .control-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #f8fafc;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Botons d'escenaris */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .btn-preset {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .btn-preset.balanced {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+    .btn-preset.balanced:hover { background: rgba(56, 189, 248, 0.24); }
+
+    .btn-preset.stress {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+    }
+    .btn-preset.stress:hover { background: rgba(251, 191, 36, 0.24); }
+
+    .btn-preset.love {
+      background: rgba(232, 121, 249, 0.18);
+      border-color: rgba(232, 121, 249, 0.45);
+      color: #f5d0fe;
+    }
+    .btn-preset.love:hover { background: rgba(232, 121, 249, 0.3); }
+
+    /* Columna central: Canvas i telemetria */
+    .col-canvas {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 560px;
+    }
+
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .hud-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .hud-card {
+      background: rgba(6, 10, 20, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .hud-bar-bg {
+      width: 100%;
+      height: 5px;
+      background: rgba(30, 41, 59, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hud-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.15s ease;
+    }
+
+    .canvas-container {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 480px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #03050b;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .canvas-footer {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .legend-pill {
+      background: rgba(5, 8, 18, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 11px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: #cbd5e1;
+      backdrop-filter: blur(6px);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .bpm-badge {
+      background: rgba(5, 8, 18, 0.88);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 11px;
+      color: #fda4af;
+    }
+
+    /* Inspector i Pseudocodi Viu */
+    .inspector-box {
+      background: rgba(5, 8, 18, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tag-pill {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(232, 121, 249, 0.18);
+      border: 1px solid rgba(232, 121, 249, 0.35);
+      color: #f0abfc;
+      display: inline-block;
+    }
+
+    .code-view {
+      background: #03050a;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    .log-box {
+      background: rgba(3, 5, 10, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 10px;
+      height: 95px;
+      overflow-y: auto;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <div>
+        <h1>
+          ALGORITME BIOLÒGIC TOTAL
+          <span class="engine-pill mono">
+            <span class="dot-live"></span>
+            <span id="engine-status-text">Motor actiu</span>
+          </span>
+        </h1>
+        <p>Subsistemes anatòmics de l'Home (<span style="color:#38bdf8">x₁</span>) i la Dona (<span style="color:#fb7185">x₂</span>) convergint en l'<span style="color:#e879f9">Amor Sexual</span></p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="equation-pill mono">
+        <span style="color:#38bdf8;font-weight:700">x₁(Home)</span>
+        <span style="color:#64748b">⊕</span>
+        <span style="color:#fb7185;font-weight:700">x₂(Dona)</span>
+        <span style="color:#64748b">=</span>
+        <span id="equation-result" style="color:#fbbf24;font-weight:700">Convergència...</span>
+      </div>
+
+      <button id="btn-audio" class="btn-audio" type="button">
+        <span id="audio-dot" style="width:8px;height:8px;border-radius:50%;background:#94a3b8;"></span>
+        <span id="audio-btn-text">Activar Àudio Generatiu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Cos Principal -->
+  <main>
+    <!-- Columna Esquerra: Controls i Escenaris -->
+    <section class="panel col-controls">
+      <div class="panel-header">
+        <span class="panel-title">Variables de l'Equació</span>
+        <button id="btn-reset" type="button" style="background:none;border:none;color:#94a3b8;font-size:11px;cursor:pointer;text-decoration:underline;">Reiniciar</button>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span><strong style="color:#e879f9">●</strong> Atracció Sexual i Obertura</span>
+          <span id="val-attraction" class="mono" style="color:#f0abfc">0.85</span>
+        </div>
+        <input id="slider-attraction" type="range" min="0" max="1" step="0.01" value="0.85" />
+        <span class="control-hint">Força integradora de la zona pèlvica/reproductora entre Home i Dona.</span>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span><strong style="color:#fbbf24">●</strong> Energia / Alimentació</span>
+          <span id="val-energy" class="mono" style="color:#fde68a">0.80</span>
+        </div>
+        <input id="slider-energy" type="range" min="0" max="1" step="0.01" value="0.80" />
+        <span class="control-hint">Combustible metabòlic dels 5 sistemes base per sostenir la vida.</span>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span><strong style="color:#38bdf8">●</strong> Estrès / Amenaça Externa</span>
+          <span id="val-stress" class="mono" style="color:#7dd3fc">0.18</span>
+        </div>
+        <input id="slider-stress" type="range" min="0" max="1" step="0.01" value="0.18" />
+        <span class="control-hint">Si puja en excés, tanca el sistema relacional per prioritzar la supervivència.</span>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span><strong style="color:#fb7185">●</strong> Proximitat Relacional</span>
+          <span id="val-proximity" class="mono" style="color:#fda4af">0.82</span>
+        </div>
+        <input id="slider-proximity" type="range" min="0" max="1" step="0.01" value="0.82" />
+        <span class="control-hint">Acoblament emocional, cardíac i espacial entre ambdues siluetes.</span>
+      </div>
+
+      <div class="panel-header" style="margin-top:4px;">
+        <span class="panel-title">Escenaris Ràpids</span>
+      </div>
+
+      <div class="preset-grid">
+        <button type="button" class="btn-preset love" data-preset="love">♥ Convergència Amor Sexual</button>
+        <button type="button" class="btn-preset balanced" data-preset="balanced">◈ Estat Equilibrat</button>
+        <button type="button" class="btn-preset stress" data-preset="stress">▲ Crisi d'Estrès (Bloqueig)</button>
+      </div>
+
+      <div class="panel-header" style="margin-top:4px;">
+        <span class="panel-title">Registre Sistèmic</span>
+      </div>
+      <div id="log-box" class="log-box mono"></div>
+    </section>
+
+    <!-- Columna Central: Visualització Anatòmica Interactiva -->
+    <section class="panel col-canvas">
+      <div class="hud-grid">
+        <div class="hud-card">
+          <div class="hud-top">
+            <span>ENERGIA VITAL</span>
+            <span id="hud-energy" class="mono" style="color:#fbbf24">80%</span>
+          </div>
+          <div class="hud-bar-bg">
+            <div id="bar-energy" class="hud-bar-fill" style="width:80%;background:#fbbf24;"></div>
+          </div>
+        </div>
+
+        <div class="hud-card">
+          <div class="hud-top">
+            <span>OXIGENACIÓ</span>
+            <span id="hud-oxygen" class="mono" style="color:#fb7185">94%</span>
+          </div>
+          <div class="hud-bar-bg">
+            <div id="bar-oxygen" class="hud-bar-fill" style="width:94%;background:#fb7185;"></div>
+          </div>
+        </div>
+
+        <div class="hud-card">
+          <div class="hud-top">
+            <span>ALERTA ESTRÈS</span>
+            <span id="hud-stress" class="mono" style="color:#38bdf8">18%</span>
+          </div>
+          <div class="hud-bar-bg">
+            <div id="bar-stress" class="hud-bar-fill" style="width:18%;background:#38bdf8;"></div>
+          </div>
+        </div>
+
+        <div class="hud-card" style="border-color:rgba(232, 121, 249, 0.4);">
+          <div class="hud-top">
+            <span style="color:#f0abfc;font-weight:600;">AMOR SEXUAL</span>
+            <span id="hud-love" class="mono" style="color:#f0abfc">0%</span>
+          </div>
+          <div class="hud-bar-bg">
+            <div id="bar-love" class="hud-bar-fill" style="width:0%;background:linear-gradient(90deg,#38bdf8,#e879f9,#fb7185);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="canvas-container" class="canvas-container">
+        <canvas id="bio-canvas"></canvas>
+
+        <div class="canvas-footer">
+          <div class="legend-pill">
+            <span class="legend-item"><span class="legend-dot" style="background:#38bdf8"></span>Nerviós</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#fb7185"></span>Cardio</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#34d399"></span>Endocrí</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#fbbf24"></span>Digestiu</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#a78bfa"></span>Muscular</span>
+            <span class="legend-item" style="color:#f5d0fe;font-weight:600;"><span class="legend-dot" style="background:#e879f9"></span>Sexual / Pèlvic</span>
+          </div>
+          <div id="bpm-badge" class="bpm-badge mono">♥ 72 BPM</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Columna Dreta: Inspector de Nodes i Pseudocodi Viu -->
+    <section class="panel col-code">
+      <div class="panel-header">
+        <span class="panel-title">Inspector d'Algoritmes</span>
+        <span id="inspector-badge" class="tag-pill mono">EQUACIÓ TOTAL</span>
+      </div>
+
+      <div class="inspector-box">
+        <h2 id="inspector-title" style="font-size:14px;font-weight:700;color:#f8fafc;">Equació Biològica Total: Amor Sexual</h2>
+        <p id="inspector-desc" style="font-size:12px;color:#94a3b8;line-height:1.45;">
+          Els 5 subsistemes interns no tenen solució definitiva perquè depenen de forces majors. Però en convergir a la zona pèlvica/sexual de l'Home (x₁) i la Dona (x₂), s'activa la ressonància que resol l'equació en l'Amor Sexual.
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;margin-top:4px;">
+          <div style="background:rgba(15,23,42,0.8);padding:6px 8px;border-radius:8px;border:1px solid rgba(148,163,184,0.12);">
+            <span style="color:#64748b;display:block;font-size:10px;">ENTRADA</span>
+            <span id="inspector-input" class="mono" style="color:#e2e8f0;">x₁ + x₂ + Atracció</span>
+          </div>
+          <div style="background:rgba(15,23,42,0.8);padding:6px 8px;border-radius:8px;border:1px solid rgba(148,163,184,0.12);">
+            <span style="color:#64748b;display:block;font-size:10px;">SORTIDA / SOLUCIÓ</span>
+            <span id="inspector-output" class="mono" style="color:#34d399;">Amor Sexual (Coherència)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-header">
+        <span class="panel-title">Pseudocodi en Temps Real</span>
+        <span class="mono" style="font-size:10px;color:#34d399;">● VIU</span>
+      </div>
+
+      <pre id="live-pseudocode" class="code-view mono"></pre>
+      <p style="font-size:11px;color:#64748b;font-style:italic;">
+        Clica damunt de qualsevol node anatòmic de l'Home, de la Dona o del nucli central per inspeccionar el seu algoritme.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. ESTAT GLOBAL DE LA SIMULACIÓ
+      // =========================================================================
+      const state = {
+        time: 0,
+        attraction: 0.85,
+        foodEnergy: 0.80,
+        externalStress: 0.18,
+        proximity: 0.82,
+        home: {
+          energy: 0.82,
+          oxygen: 0.94,
+          stress: 0.18,
+          fatigue: 0.15,
+          endocrine: 0.85,
+          sexualCharge: 0.78
+        },
+        dona: {
+          energy: 0.82,
+          oxygen: 0.94,
+          stress: 0.18,
+          fatigue: 0.15,
+          endocrine: 0.85,
+          sexualCharge: 0.78
+        },
+        loveConvergence: 0.45,
+        loveSolved: false,
+        bpm: 72,
+        selectedNodeKey: 'total'
+      };
+
+      // Definició dels 6 nodes anatòmics de cada silueta (5 subsistemes base + Sexual/Pèlvic)
+      const ANATOMICAL_NODES = [
+        {
+          id: 'nervios',
+          label: 'Nerviós',
+          fullName: 'Sistema Nerviós Central',
+          tag: 'CAP • BUCLE OBERT',
+          color: '#38bdf8',
+          relX: 0.0,
+          relY: -0.39,
+          input: 'Estímuls externs + Estat',
+          output: 'Prioritat motora / Alerta',
+          desc: 'Ubicat al cervell i eix neural. Filtra els estímuls de l’entorn i modula l’alerta. No té solució final perquè l’entorn sempre canvia.'
+        },
+        {
+          id: 'cardio',
+          label: 'Cardio',
+          fullName: 'Sistema Cardiorespiratori',
+          tag: 'PIT • BUCLE OBERT',
+          color: '#fb7185',
+          relX: 0.045,
+          relY: -0.17,
+          input: 'Demanda vital + Emoció',
+          output: 'Oxigenació i batec (BPM)',
+          desc: 'Ubicat al cor i pulmons. Bomba oxigen a tot el cos i sincronitza la seva freqüència amb l’altra persona quan hi ha proximitat afectiva.'
+        },
+        {
+          id: 'endocri',
+          label: 'Endocrí',
+          fullName: 'Sistema Endocrí i Immunitari',
+          tag: 'PLEXE • BUCLE OBERT',
+          color: '#34d399',
+          relX: -0.065,
+          relY: -0.05,
+          input: 'Ritmes interns + Vincle',
+          output: 'Oxitocina, endorfines i reparació',
+          desc: 'Regula l’equilibri hormonal i immunitari. Quan s’activa l’atracció sexual i l’amor, allibera oxitocina que calma el cortisol.'
+        },
+        {
+          id: 'digestiu',
+          label: 'Digestiu',
+          fullName: 'Sistema Digestiu i Metabòlic',
+          tag: 'ABDOMEN • BUCLE OBERT',
+          color: '#fbbf24',
+          relX: 0.04,
+          relY: 0.05,
+          input: 'Aliment - Penalització estrès',
+          output: 'Energia vital disponible',
+          desc: 'Transforma els nutrients en energia vital. Si l’estrès puja massa, l’eficiència digestiva baixa per prioritzar la defensa.'
+        },
+        {
+          id: 'muscular',
+          label: 'Muscular',
+          fullName: 'Sistema Musculoesquelètic',
+          tag: 'EXTREMITATS • BUCLE OBERT',
+          color: '#a78bfa',
+          relX: -0.105,
+          relY: 0.27,
+          input: 'Energia + Oxigen + Ordre motora',
+          output: 'Moviment, postura i contacte',
+          desc: 'Permet el desplaçament, l’expressió física i l’apropament corporal entre l’Home i la Dona.'
+        },
+        {
+          id: 'sexual',
+          label: 'Sexual',
+          fullName: 'Sistema Sexual / Reproductor',
+          tag: 'PELVIS • CONVERGÈNCIA',
+          color: '#e879f9',
+          relX: 0.0,
+          relY: 0.15,
+          isPelvic: true,
+          input: 'Flux dels 5 sistemes interns',
+          output: 'Atracció sexual i fusió',
+          desc: 'Centre pèlvic on convergeix l’energia dels 5 subsistemes del cos. Projecta l’atracció sexual cap a l’altra polaritat per resoldre l’equació en l’Amor Sexual.'
+        }
+      ];
+
+      // =========================================================================
+      // 2. ÀUDIO GENERATIU ROBUST (WEB AUDIO API)
+      // =========================================================================
+      class BioAudioEngine {
+        constructor() {
+          this.ctx = null;
+          this.active = false;
+          this.master = null;
+          this.oscHome = null;
+          this.oscDona = null;
+          this.oscLove = null;
+          this.loveGain = null;
+          this.filter = null;
+          this.lastBeat = 0;
+        }
+
+        init() {
+          if (this.ctx) return;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+
+          this.master = this.ctx.createGain();
+          this.master.gain.value = 0;
+
+          this.filter = this.ctx.createBiquadFilter();
+          this.filter.type = 'lowpass';
+          this.filter.frequency.value = 480;
+
+          this.filter.connect(this.master);
+          this.master.connect(this.ctx.destination);
+
+          // Polaritat Home (Do3 ~ 130.81 Hz)
+          this.oscHome = this.ctx.createOscillator();
+          this.oscHome.type = 'sine';
+          this.oscHome.frequency.value = 130.81;
+          const g1 = this.ctx.createGain();
+          g1.gain.value = 0.22;
+          this.oscHome.connect(g1);
+          g1.connect(this.filter);
+          this.oscHome.start();
+
+          // Polaritat Dona (Sol3 ~ 196.00 Hz)
+          this.oscDona = this.ctx.createOscillator();
+          this.oscDona.type = 'triangle';
+          this.oscDona.frequency.value = 196.00;
+          const g2 = this.ctx.createGain();
+          g2.gain.value = 0.16;
+          this.oscDona.connect(g2);
+          g2.connect(this.filter);
+          this.oscDona.start();
+
+          // Harmònic Amor Sexual (Mi4 ~ 329.63 Hz)
+          this.oscLove = this.ctx.createOscillator();
+          this.oscLove.type = 'sine';
+          this.oscLove.frequency.value = 329.63;
+          this.loveGain = this.ctx.createGain();
+          this.loveGain.gain.value = 0;
+          this.oscLove.connect(this.loveGain);
+          this.loveGain.connect(this.filter);
+          this.oscLove.start();
+        }
+
+        toggle() {
+          if (!this.ctx) this.init();
+          if (!this.ctx) return false;
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          this.active = !this.active;
+          const now = this.ctx.currentTime;
+          this.master.gain.setTargetAtTime(this.active ? 0.32 : 0.0, now, 0.2);
+          return this.active;
+        }
+
+        update(sim) {
+          if (!this.active || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const avgStress = (sim.home.stress + sim.dona.stress) * 0.5;
+
+          const donaFreq = avgStress > 0.55
+            ? 185.0 + Math.sin(sim.time * 7) * 3.5
+            : 196.0;
+          this.oscDona.frequency.setTargetAtTime(donaFreq, now, 0.2);
+          this.loveGain.gain.setTargetAtTime(Math.pow(sim.loveConvergence, 1.5) * 0.28, now, 0.25);
+          this.filter.frequency.setTargetAtTime(320 + sim.loveConvergence * 720, now, 0.2);
+
+          const beatPeriod = 60 / Math.max(45, sim.bpm);
+          if (now - this.lastBeat >= beatPeriod) {
+            this.lastBeat = now;
+            this.playHeartbeat(now, sim.loveConvergence);
+          }
+        }
+
+        playHeartbeat(now, love) {
+          try {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(56 + love * 14, now);
+            osc.frequency.exponentialRampToValueAtTime(30, now + 0.14);
+            g.gain.setValueAtTime(0.24, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+            osc.connect(g);
+            g.connect(this.master);
+            osc.start(now);
+            osc.stop(now + 0.17);
+          } catch (e) {
+            // Ignora errors puntuals d'àudio
+          }
+        }
+      }
+
+      const audioEngine = new BioAudioEngine();
+
+      // =========================================================================
+      // 3. REGISTRE D'ESDEVENIMENTS (LOG)
+      // =========================================================================
+      const logBox = document.getElementById('log-box');
+      function addLog(text, color) {
+        if (!logBox) return;
+        const sec = Math.floor(state.time);
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+        const div = document.createElement('div');
+        div.style.color = color || '#cbd5e1';
+        div.textContent = `[${mm}:${ss}] ${text}`;
+        logBox.appendChild(div);
+        while (logBox.children.length > 24) {
+          logBox.removeChild(logBox.firstChild);
+        }
+        logBox.scrollTop = logBox.scrollHeight;
+      }
+
+      // =========================================================================
+      // 4. MOTOR MATEMÀTIC DELS ALGORITMES BIOLÒGICS
+      // =========================================================================
+      function clamp(v, min, max) {
+        return Math.max(min, Math.min(max, v));
+      }
+
+      function stepOrganism(org, dt, offsetFactor) {
+        const targetStress = clamp(
+          state.externalStress * offsetFactor - state.loveConvergence * 0.36,
+          0,
+          1
+        );
+        org.stress += (targetStress - org.stress) * dt * 2.5;
+
+        const digestEff = 1 - org.stress * 0.62;
+        const targetEnergy = clamp(state.foodEnergy * digestEff + 0.18, 0.08, 1);
+        org.energy += (targetEnergy - org.energy) * dt * 2.0;
+
+        const targetOxygen = clamp(0.96 - org.stress * 0.25 + org.energy * 0.06, 0.35, 1);
+        org.oxygen += (targetOxygen - org.oxygen) * dt * 2.2;
+
+        org.endocrine = clamp(0.55 + state.loveConvergence * 0.42 - org.stress * 0.35, 0.1, 1);
+        org.fatigue = clamp(org.stress * 0.55 + (1 - org.energy) * 0.45, 0.05, 0.95);
+        org.sexualCharge = clamp(
+          org.energy * 0.45 + org.endocrine * 0.35 + state.attraction * 0.45 - org.stress * 0.5,
+          0.05,
+          1
+        );
+      }
+
+      function stepSimulation(dt) {
+        state.time += dt;
+
+        stepOrganism(state.home, dt, 1.02);
+        stepOrganism(state.dona, dt, 0.98);
+
+        const homeReady = state.home.energy > 0.28 && state.home.stress < 0.62;
+        const donaReady = state.dona.energy > 0.28 && state.dona.stress < 0.62;
+
+        if (homeReady && donaReady && state.attraction > 0.32 && state.proximity > 0.28) {
+          const synergy = (state.attraction * 0.6 + state.proximity * 0.4) *
+            ((state.home.sexualCharge + state.dona.sexualCharge) * 0.5);
+          const targetLove = clamp(synergy * 1.18, 0, 1);
+          state.loveConvergence += (targetLove - state.loveConvergence) * dt * 1.6;
+        } else {
+          state.loveConvergence = clamp(state.loveConvergence - dt * 0.28, 0, 1);
+        }
+
+        const prevSolved = state.loveSolved;
+        state.loveSolved = state.loveConvergence >= 0.88;
+
+        if (state.loveSolved && !prevSolved) {
+          addLog('EQUACIÓ RESOLTA: Home (x₁) ⊕ Dona (x₂) = AMOR SEXUAL ♥', '#f0abfc');
+        } else if (!state.loveSolved && prevSolved) {
+          addLog('Equilibri en modulació: cercant nova convergència.', '#fde68a');
+        }
+
+        const avgStress = (state.home.stress + state.dona.stress) * 0.5;
+        const targetBpm = 62 + avgStress * 48 + state.attraction * 18 - state.loveConvergence * 8;
+        state.bpm += (targetBpm - state.bpm) * dt * 3.0;
+
+        audioEngine.update(state);
+      }
+
+      // =========================================================================
+      // 5. RENDERITZACIÓ CANVAS (100% COMPATIBLE, SENSE ELLIPSE NI RADIS <= 0)
+      // =========================================================================
+      const canvas = document.getElementById('bio-canvas');
+      const container = document.getElementById('canvas-container');
+      const ctx = canvas.getContext('2d');
+
+      let canvasW = 800;
+      let canvasH = 520;
+      let hitTargets = [];
+
+      // Partícules de flux biològic
+      const particles = [];
+      for (let i = 0; i < 130; i++) {
+        particles.push({
+          t: Math.random(),
+          speed: 0.28 + Math.random() * 0.45,
+          kind: i % 4, // 0: intern Home->Pelvis, 1: intern Dona->Pelvis, 2: Sexual Pelvis<->Pelvis, 3: Cor<->Cor
+          subIdx: i % 5,
+          dir: i % 2 === 0 ? 1 : -1,
+          radius: 1.8 + Math.random() * 2.0
+        });
+      }
+
+      function updateCanvasSize() {
+        if (!container || !canvas) return;
+        const rect = container.getBoundingClientRect();
+        const w = Math.max(300, Math.floor(rect.width || container.clientWidth || 800));
+        const h = Math.max(420, Math.floor(rect.height || container.clientHeight || 520));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        canvasW = w;
+        canvasH = h;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      if (typeof ResizeObserver !== 'undefined' && container) {
+        const ro = new ResizeObserver(() => updateCanvasSize());
+        ro.observe(container);
+      }
+      window.addEventListener('resize', updateCanvasSize);
+
+      /**
+       * Dibuixa la silueta anatòmica completa (cap, coll, espatlles, braços, tors,
+       * cintura, malucs, cames i peus) fent servir únicament arc i corbes Bézier.
+       */
+      function drawHumanSilhouette(cx, cy, bodyH, isMale, strokeColor, glowColor, breathScale, loveVal) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(breathScale, 1 + (breathScale - 1) * 0.35);
+
+        const h = Math.max(180, bodyH);
+        const headR = Math.max(8, h * 0.066);
+        const headY = -h * 0.41;
+
+        // Halo ambiental al voltant del cos
+        const auraR = Math.max(20, h * 0.52);
+        const auraGrad = ctx.createRadialGradient(0, 0, Math.max(2, h * 0.04), 0, 0, auraR);
+        auraGrad.addColorStop(0, glowColor);
+        auraGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = auraGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, auraR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cap (cercle proporcionat amb corba suau)
+        ctx.beginPath();
+        ctx.arc(0, headY, headR, 0, Math.PI * 2);
+        ctx.fillStyle = isMale ? 'rgba(56, 189, 248, 0.09)' : 'rgba(251, 113, 133, 0.09)';
+        ctx.fill();
+        ctx.lineWidth = 1.8 + loveVal * 0.7;
+        ctx.strokeStyle = strokeColor;
+        ctx.stroke();
+
+        // Proporcions anatòmiques diferenciades Home vs Dona
+        const neckW = isMale ? h * 0.032 : h * 0.024;
+        const shoulderW = isMale ? h * 0.138 : h * 0.104;
+        const chestW = isMale ? h * 0.110 : h * 0.094;
+        const waistW = isMale ? h * 0.084 : h * 0.060;
+        const hipW = isMale ? h * 0.088 : h * 0.112;
+        const armOuterW = isMale ? h * 0.178 : h * 0.146;
+        const handY = h * 0.14;
+        const crotchY = h * 0.15;
+        const footY = h * 0.47;
+        const ankleX = isMale ? h * 0.052 : h * 0.044;
+        const kneeX = isMale ? h * 0.056 : h * 0.048;
+
+        ctx.beginPath();
+        // Base dreta del coll
+        ctx.moveTo(neckW, headY + headR * 0.95);
+        // Coll dret -> Espatlla dreta
+        ctx.quadraticCurveTo(neckW * 1.25, -h * 0.31, shoulderW, -h * 0.29);
+        // Braç dret exterior -> Mà dreta
+        ctx.quadraticCurveTo(armOuterW, -h * 0.11, armOuterW * 0.93, handY);
+        // Braç dret interior -> Aixella dreta
+        ctx.quadraticCurveTo(armOuterW * 0.78, -h * 0.04, chestW, -h * 0.20);
+        // Costat dret tors: Pit -> Cintura -> Maluc
+        ctx.bezierCurveTo(
+          chestW * 0.98, -h * 0.10,
+          waistW, -h * 0.02,
+          hipW, h * 0.09
+        );
+        // Cama dreta exterior -> Turmell dret
+        ctx.quadraticCurveTo(hipW * 1.02, h * 0.27, ankleX + h * 0.018, footY);
+        // Planta peu dret
+        ctx.lineTo(ankleX - h * 0.014, footY);
+        // Cama dreta interior -> Engonal
+        ctx.quadraticCurveTo(kneeX * 0.45, h * 0.28, 0, crotchY);
+
+        // Cama esquerra interior -> Turmell esquerre
+        ctx.quadraticCurveTo(-kneeX * 0.45, h * 0.28, -ankleX + h * 0.014, footY);
+        // Planta peu esquerre
+        ctx.lineTo(-ankleX - h * 0.018, footY);
+        // Cama esquerra exterior -> Maluc esquerre
+        ctx.quadraticCurveTo(-hipW * 1.02, h * 0.27, -hipW, h * 0.09);
+        // Costat esquerre tors: Maluc -> Cintura -> Pit
+        ctx.bezierCurveTo(
+          -waistW, -h * 0.02,
+          -chestW * 0.98, -h * 0.10,
+          -chestW, -h * 0.20
+        );
+        // Braç esquerre interior -> Mà esquerra -> Braç esquerre exterior
+        ctx.quadraticCurveTo(-armOuterW * 0.78, -h * 0.04, -armOuterW * 0.93, handY);
+        ctx.quadraticCurveTo(-armOuterW, -h * 0.11, -shoulderW, -h * 0.29);
+        // Espatlla esquerra -> Coll esquerre
+        ctx.quadraticCurveTo(-neckW * 1.25, -h * 0.31, -neckW, headY + headR * 0.95);
+        ctx.closePath();
+
+        // Farciment translúcid bioluminescent
+        const bodyGrad = ctx.createLinearGradient(0, -h * 0.45, 0, h * 0.47);
+        if (isMale) {
+          bodyGrad.addColorStop(0, 'rgba(56, 189, 248, 0.14)');
+          bodyGrad.addColorStop(0.55, 'rgba(14, 165, 233, 0.07)');
+          bodyGrad.addColorStop(0.72, `rgba(232, 121, 249, ${0.08 + loveVal * 0.16})`);
+          bodyGrad.addColorStop(1, 'rgba(56, 189, 248, 0.04)');
+        } else {
+          bodyGrad.addColorStop(0, 'rgba(251, 113, 133, 0.14)');
+          bodyGrad.addColorStop(0.55, 'rgba(244, 63, 94, 0.07)');
+          bodyGrad.addColorStop(0.72, `rgba(232, 121, 249, ${0.08 + loveVal * 0.16})`);
+          bodyGrad.addColorStop(1, 'rgba(251, 113, 133, 0.04)');
+        }
+        ctx.fillStyle = bodyGrad;
+        ctx.fill();
+
+        ctx.lineWidth = 1.9 + loveVal * 0.9;
+        ctx.strokeStyle = strokeColor;
+        ctx.stroke();
+
+        // Eix central (Columna / canal energètic Cervell -> Cor -> Pelvis)
+        ctx.beginPath();
+        ctx.moveTo(0, headY);
+        ctx.lineTo(0, crotchY);
+        ctx.strokeStyle = isMale ? 'rgba(56, 189, 248, 0.24)' : 'rgba(251, 113, 133, 0.24)';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([3, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.restore();
+      }
+
+      function renderScene() {
+        const w = canvasW;
+        const h = canvasH;
+        const t = state.time;
+        const love = state.loveConvergence;
+        hitTargets = [];
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Fons radial còsmic / orgànic
+        const maxDim = Math.max(100, Math.max(w, h) * 0.72);
+        const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.52, 8, w * 0.5, h * 0.52, maxDim);
+        bgGrad.addColorStop(0, `rgba(217, 70, 239, ${0.06 + love * 0.22})`);
+        bgGrad.addColorStop(0.55, 'rgba(15, 23, 42, 0.42)');
+        bgGrad.addColorStop(1, 'rgba(3, 5, 11, 0.98)');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Graella subtil de fons perquè sempre hi hagi profunditat visual
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.04)';
+        ctx.lineWidth = 1;
+        const stepGrid = 40;
+        for (let gx = 0; gx < w; gx += stepGrid) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, h);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy < h; gy += stepGrid) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(w, gy);
+          ctx.stroke();
+        }
+
+        const isCompact = w < 520;
+        const bodyH = Math.max(240, Math.min(h * 0.78, isCompact ? 330 : 420));
+
+        // Acostament subtil segons la proximitat relacional
+        const shift = (state.proximity - 0.5) * (isCompact ? 14 : 28);
+        const homeCenter = {
+          x: w * (isCompact ? 0.24 : 0.25) + shift,
+          y: h * 0.50
+        };
+        const donaCenter = {
+          x: w * (isCompact ? 0.76 : 0.75) - shift,
+          y: h * 0.50
+        };
+        const loveCenter = {
+          x: w * 0.50,
+          y: h * 0.55
+        };
+
+        const breathFreq = (state.bpm / 30) * Math.PI;
+        const breathHome = 1 + Math.sin(t * breathFreq) * 0.016;
+        const breathDona = 1 + Math.sin(t * breathFreq + 0.35) * 0.016;
+
+        // 1. Lemniscata / Camp d'Infinit de l'Amor Sexual envoltant ambdós cossos
+        if (love > 0.18) {
+          ctx.save();
+          const spanX = Math.max(60, (donaCenter.x - homeCenter.x) * 0.64);
+          const spanY = bodyH * 0.29;
+          ctx.beginPath();
+          for (let a = 0; a <= Math.PI * 2 + 0.06; a += 0.05) {
+            const denom = 1 + Math.sin(a) * Math.sin(a);
+            const lx = loveCenter.x + (spanX * Math.cos(a)) / denom;
+            const ly = loveCenter.y + (spanY * Math.sin(a) * Math.cos(a)) / denom;
+            if (a === 0) ctx.moveTo(lx, ly);
+            else ctx.lineTo(lx, ly);
+          }
+          ctx.strokeStyle = `rgba(232, 121, 249, ${(love - 0.15) * 0.45})`;
+          ctx.lineWidth = 1.6 + love * 2.8;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 2. Siluetes Anatòmiques Bioluminescents
+        drawHumanSilhouette(
+          homeCenter.x,
+          homeCenter.y,
+          bodyH,
+          true,
+          `rgba(56, 189, 248, ${0.62 + love * 0.35})`,
+          `rgba(56, 189, 248, ${0.16 + love * 0.16})`,
+          breathHome,
+          love
+        );
+
+        drawHumanSilhouette(
+          donaCenter.x,
+          donaCenter.y,
+          bodyH,
+          false,
+          `rgba(251, 113, 133, ${0.62 + love * 0.35})`,
+          `rgba(251, 113, 133, ${0.16 + love * 0.16})`,
+          breathDona,
+          love
+        );
+
+        // Etiquetes superiors de polaritat
+        ctx.font = '700 12px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText('HOME (Solució x₁)', homeCenter.x, Math.max(22, homeCenter.y - bodyH * 0.50));
+
+        ctx.fillStyle = '#fb7185';
+        ctx.fillText('DONA (Solució x₂)', donaCenter.x, Math.max(22, donaCenter.y - bodyH * 0.50));
+
+        // 3. Nodes anatòmics interns per a Home i Dona
+        const homeNodes = ANATOMICAL_NODES.map((n, idx) => ({
+          ...n,
+          key: `home_${n.id}`,
+          organism: 'Home (x₁)',
+          x: homeCenter.x + n.relX * bodyH + Math.sin(t * 2.2 + idx) * (1.2 + state.home.stress * 2.4),
+          y: homeCenter.y + n.relY * bodyH
+        }));
+
+        const donaNodes = ANATOMICAL_NODES.map((n, idx) => ({
+          ...n,
+          key: `dona_${n.id}`,
+          organism: 'Dona (x₂)',
+          x: donaCenter.x - n.relX * bodyH + Math.cos(t * 2.2 + idx) * (1.2 + state.dona.stress * 2.4),
+          y: donaCenter.y + n.relY * bodyH
+        }));
+
+        const homePelvis = homeNodes.find(n => n.id === 'sexual');
+        const donaPelvis = donaNodes.find(n => n.id === 'sexual');
+        const homeHeart = homeNodes.find(n => n.id === 'cardio');
+        const donaHeart = donaNodes.find(n => n.id === 'cardio');
+
+        // 4. Connexions internes convergint cap a la Pelvis (Sistema Sexual)
+        function drawInternalConnections(nodes, pelvis, lineColor) {
+          for (let i = 0; i < nodes.length; i++) {
+            const node = nodes[i];
+            if (node.id === 'sexual') continue;
+
+            ctx.beginPath();
+            ctx.moveTo(node.x, node.y);
+            ctx.lineTo(pelvis.x, pelvis.y);
+            ctx.strokeStyle = lineColor;
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+
+            const next = nodes[(i + 1) % (nodes.length - 1)];
+            ctx.beginPath();
+            ctx.moveTo(node.x, node.y);
+            ctx.lineTo(next.x, next.y);
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+            ctx.lineWidth = 1.0;
+            ctx.stroke();
+          }
+        }
+
+        drawInternalConnections(homeNodes, homePelvis, 'rgba(56, 189, 248, 0.36)');
+        drawInternalConnections(donaNodes, donaPelvis, 'rgba(251, 113, 133, 0.36)');
+
+        // 5. Ones expansives d'Amor Sexual des del nucli central
+        for (let wIdx = 0; wIdx < 4; wIdx++) {
+          const phase = ((t * 0.6) + wIdx / 4) % 1;
+          const maxR = Math.max(40, Math.min(w, h) * (0.18 + love * 0.22));
+          const r = Math.max(4, 14 + phase * maxR);
+          ctx.beginPath();
+          ctx.arc(loveCenter.x, loveCenter.y, r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(232, 121, 249, ${(1 - phase) * (0.15 + love * 0.42)})`;
+          ctx.lineWidth = 1.2 + love * 1.6;
+          ctx.stroke();
+        }
+
+        // 6. Doble Hèlix d'Atracció Sexual (Pelvis Home <-> Nucli <-> Pelvis Dona)
+        const bridgeAlpha = 0.28 + love * 0.68;
+        const bridgeGrad = ctx.createLinearGradient(homePelvis.x, homePelvis.y, donaPelvis.x, donaPelvis.y);
+        bridgeGrad.addColorStop(0, `rgba(56, 189, 248, ${bridgeAlpha})`);
+        bridgeGrad.addColorStop(0.5, `rgba(232, 121, 249, ${Math.min(1, bridgeAlpha + 0.25)})`);
+        bridgeGrad.addColorStop(1, `rgba(251, 113, 133, ${bridgeAlpha})`);
+
+        for (let strand = -1; strand <= 1; strand += 2) {
+          ctx.beginPath();
+          const steps = 48;
+          for (let s = 0; s <= steps; s++) {
+            const u = s / steps;
+            const px = homePelvis.x + (donaPelvis.x - homePelvis.x) * u;
+            const baseY = homePelvis.y + (donaPelvis.y - homePelvis.y) * u;
+            const pullCenter = Math.sin(u * Math.PI) * (loveCenter.y - baseY);
+            const env = Math.sin(u * Math.PI);
+            const amp = (8 + love * 22) * env;
+            const py = baseY + pullCenter + Math.sin(u * Math.PI * 3 + t * 3.2 * strand) * amp * strand;
+            if (s === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = bridgeGrad;
+          ctx.lineWidth = 1.8 + love * 2.5;
+          ctx.stroke();
+        }
+
+        // Pont afectiu superior Cor <-> Nucli <-> Cor
+        ctx.beginPath();
+        ctx.moveTo(homeHeart.x, homeHeart.y);
+        ctx.quadraticCurveTo(loveCenter.x, loveCenter.y - 26, donaHeart.x, donaHeart.y);
+        ctx.strokeStyle = `rgba(251, 113, 133, ${0.16 + love * 0.45})`;
+        ctx.lineWidth = 1.2 + love * 1.2;
+        ctx.setLineDash([4, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 7. Partícules de flux en moviment
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.t = (p.t + p.speed * 0.013 * (0.7 + state.attraction * 0.6)) % 1;
+          let px = 0;
+          let py = 0;
+          let pColor = '#ffffff';
+
+          if (p.kind === 0) {
+            const src = homeNodes[p.subIdx];
+            px = src.x + (homePelvis.x - src.x) * p.t;
+            py = src.y + (homePelvis.y - src.y) * p.t;
+            pColor = src.color;
+          } else if (p.kind === 1) {
+            const src = donaNodes[p.subIdx];
+            px = src.x + (donaPelvis.x - src.x) * p.t;
+            py = src.y + (donaPelvis.y - src.y) * p.t;
+            pColor = src.color;
+          } else if (p.kind === 2) {
+            const u = p.dir > 0 ? p.t : 1 - p.t;
+            px = homePelvis.x + (donaPelvis.x - homePelvis.x) * u;
+            const baseY = homePelvis.y + (donaPelvis.y - homePelvis.y) * u;
+            const pullCenter = Math.sin(u * Math.PI) * (loveCenter.y - baseY);
+            const env = Math.sin(u * Math.PI);
+            py = baseY + pullCenter + Math.sin(u * Math.PI * 3 + t * 3.2 * p.dir) * (8 + love * 22) * env * p.dir;
+            pColor = love > 0.65 ? '#f5d0fe' : '#e879f9';
+          } else {
+            const u = p.dir > 0 ? p.t : 1 - p.t;
+            const inv = 1 - u;
+            px = inv * inv * homeHeart.x + 2 * inv * u * loveCenter.x + u * u * donaHeart.x;
+            py = inv * inv * homeHeart.y + 2 * inv * u * (loveCenter.y - 26) + u * u * donaHeart.y;
+            pColor = '#fb7185';
+          }
+
+          ctx.beginPath();
+          ctx.arc(px, py, Math.max(0.8, p.radius * (p.kind === 2 ? (0.85 + love * 0.7) : 0.9)), 0, Math.PI * 2);
+          ctx.fillStyle = pColor;
+          ctx.fill();
+        }
+
+        // 8. Dibuixar Nodes Anatòmics Interactius
+        function drawBodyNodes(nodes) {
+          for (let i = 0; i < nodes.length; i++) {
+            const node = nodes[i];
+            const isPelvic = !!node.isPelvic;
+            const isSelected = state.selectedNodeKey === node.key;
+            const baseR = isPelvic ? (isCompact ? 11 : 14) : (isCompact ? 8.5 : 10.5);
+
+            // Halo exterior
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, Math.max(2, baseR + (isSelected ? 8 : isPelvic ? 5 : 3)), 0, Math.PI * 2);
+            ctx.fillStyle = node.color + (isSelected ? '48' : '26');
+            ctx.fill();
+
+            // Cos del node
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, Math.max(2, baseR), 0, Math.PI * 2);
+            ctx.fillStyle = '#070b16';
+            ctx.fill();
+            ctx.lineWidth = isSelected ? 2.8 : (isPelvic ? 2.3 : 1.7);
+            ctx.strokeStyle = isSelected ? '#ffffff' : node.color;
+            ctx.stroke();
+
+            // Nucli interior pulsant (sempre positiu amb Math.max)
+            const innerR = Math.max(1.5, (isPelvic ? 3.8 : 2.6) + Math.sin(t * 4.2 + i) * 1.1);
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, innerR, 0, Math.PI * 2);
+            ctx.fillStyle = node.color;
+            ctx.fill();
+
+            // Etiqueta del subsistema
+            ctx.font = isPelvic ? '700 10px -apple-system, sans-serif' : '500 9px -apple-system, sans-serif';
+            ctx.fillStyle = isPelvic ? '#f5d0fe' : '#e2e8f0';
+            ctx.textAlign = 'center';
+            ctx.fillText(node.label, node.x, node.y + baseR + 11);
+
+            hitTargets.push({ x: node.x, y: node.y, r: baseR + 8, node });
+          }
+        }
+
+        drawBodyNodes(homeNodes);
+        drawBodyNodes(donaNodes);
+
+        // 9. Nucli Central de l'Equació Total: AMOR SEXUAL
+        const pulse = Math.sin(t * 3.4) * (2 + love * 3.5);
+        const coreR = Math.max(22, (isCompact ? 28 : 37) + love * 10 + pulse);
+        const haloR = Math.max(30, coreR * 2.2);
+
+        const coreGlow = ctx.createRadialGradient(loveCenter.x, loveCenter.y, 4, loveCenter.x, loveCenter.y, haloR);
+        coreGlow.addColorStop(0, `rgba(244, 114, 182, ${0.44 + love * 0.45})`);
+        coreGlow.addColorStop(0.55, `rgba(192, 132, 252, ${0.20 + love * 0.25})`);
+        coreGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = coreGlow;
+        ctx.beginPath();
+        ctx.arc(loveCenter.x, loveCenter.y, haloR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(loveCenter.x, loveCenter.y, coreR, 0, Math.PI * 2);
+        ctx.fillStyle = state.loveSolved ? '#2b0927' : '#12081c';
+        ctx.fill();
+        ctx.lineWidth = state.selectedNodeKey === 'total' ? 3.8 : 2.8;
+        ctx.strokeStyle = state.loveSolved ? '#f5d0fe' : '#e879f9';
+        ctx.stroke();
+
+        ctx.font = '700 11px -apple-system, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.fillText(state.loveSolved ? 'AMOR SEXUAL' : 'EQUACIÓ TOTAL', loveCenter.x, loveCenter.y - 4);
+
+        ctx.font = '600 9px monospace';
+        ctx.fillStyle = '#f0abfc';
+        ctx.fillText(state.loveSolved ? 'x₁ ⊕ x₂ = SOLUCIÓ' : `${Math.round(love * 100)}% CONVERGÈNCIA`, loveCenter.x, loveCenter.y + 10);
+
+        hitTargets.push({
+          x: loveCenter.x,
+          y: loveCenter.y,
+          r: coreR + 8,
+          node: {
+            key: 'total',
+            organism: 'Sistema Total',
+            fullName: 'Equació Biològica Total: Amor Sexual',
+            tag: 'SOLUCIÓ FINAL',
+            input: 'x₁(Home) ⊕ x₂(Dona) + Atracció',
+            output: 'Amor Sexual (Coherència i Vida)',
+            desc: 'Els 5 subsistemes interns no tenen solució definitiva perquè depenen de forces majors. Però en convergir a la zona pèlvica/sexual de l’Home (x₁) i la Dona (x₂), s’activa la ressonància que resol l’equació en l’Amor Sexual.'
+          }
+        });
+      }
+
+      // =========================================================================
+      // 6. ACTUALITZACIÓ D'INTERFÍCIE, PSEUDOCODI VIU I INTERACTIVITAT
+      // =========================================================================
+      const elHudEnergy = document.getElementById('hud-energy');
+      const elBarEnergy = document.getElementById('bar-energy');
+      const elHudOxygen = document.getElementById('hud-oxygen');
+      const elBarOxygen = document.getElementById('bar-oxygen');
+      const elHudStress = document.getElementById('hud-stress');
+      const elBarStress = document.getElementById('bar-stress');
+      const elHudLove = document.getElementById('hud-love');
+      const elBarLove = document.getElementById('bar-love');
+      const elBpmBadge = document.getElementById('bpm-badge');
+      const elEqResult = document.getElementById('equation-result');
+      const elPseudocode = document.getElementById('live-pseudocode');
+
+      function updateHUDAndCode() {
+        const avgEnergy = Math.round(((state.home.energy + state.dona.energy) * 0.5) * 100);
+        const avgOxygen = Math.round(((state.home.oxygen + state.dona.oxygen) * 0.5) * 100);
+        const avgStress = Math.round(((state.home.stress + state.dona.stress) * 0.5) * 100);
+        const lovePct = Math.round(state.loveConvergence * 100);
+
+        if (elHudEnergy) elHudEnergy.textContent = `${avgEnergy}%`;
+        if (elBarEnergy) elBarEnergy.style.width = `${avgEnergy}%`;
+        if (elHudOxygen) elHudOxygen.textContent = `${avgOxygen}%`;
+        if (elBarOxygen) elBarOxygen.style.width = `${avgOxygen}%`;
+        if (elHudStress) elHudStress.textContent = `${avgStress}%`;
+        if (elBarStress) elBarStress.style.width = `${avgStress}%`;
+        if (elHudLove) elHudLove.textContent = `${lovePct}%`;
+        if (elBarLove) elBarLove.style.width = `${lovePct}%`;
+        if (elBpmBadge) elBpmBadge.textContent = `♥ ${Math.round(state.bpm)} BPM`;
+
+        if (elEqResult) {
+          if (state.loveSolved) {
+            elEqResult.textContent = 'AMOR SEXUAL ♥ (RESOLT)';
+            elEqResult.style.color = '#f0abfc';
+          } else if (avgStress > 60) {
+            elEqResult.textContent = 'BLOQUEIG PER ESTRÈS';
+            elEqResult.style.color = '#38bdf8';
+          } else {
+            elEqResult.textContent = `Convergència (${lovePct}%)`;
+            elEqResult.style.color = '#fbbf24';
+          }
+        }
+
+        // Actualitzar pseudocodi viu segons el node seleccionat
+        if (elPseudocode) {
+          const key = state.selectedNodeKey;
+          const isDona = key.startsWith('dona_');
+          const org = isDona ? state.dona : state.home;
+          const orgName = isDona ? 'Dona (x₂)' : 'Home (x₁)';
+
+          if (key === 'total') {
+            elPseudocode.textContent =
+`# EQUACIÓ BIOLÒGICA TOTAL
+def equacio_total(Home, Dona):
+  energia_H = ${state.home.sexualCharge.toFixed(2)}  # Convergència pèlvica x₁
+  energia_D = ${state.dona.sexualCharge.toFixed(2)}  # Convergència pèlvica x₂
+  atraccio  = ${state.attraction.toFixed(2)}
+  estabilitat = ${(avgStress < 60 && avgEnergy > 28) ? 'True' : 'False'}
+
+  if estabilitat and atraccio > 0.32:
+    ressonancia = (energia_H + energia_D) * atraccio
+    convergencia = ${(state.loveConvergence * 100).toFixed(0)}%
+    if convergencia >= 88%:
+      return "SOLUCIÓ: AMOR SEXUAL ♥"
+  return "EN_RECERCA_EQUILIBRI"`;
+          } else if (key.endsWith('nervios')) {
+            elPseudocode.textContent =
+`# SUBSISTEMA NERVIÓS — ${orgName}
+def sistema_nervios(estimuls):
+  alerta_estres = ${org.stress.toFixed(2)}
+  filtre_amor   = ${(state.loveConvergence * 0.36).toFixed(2)}
+  # Bucle obert: depèn de l'entorn
+  if alerta_estres > 0.60:
+    return "MODE_DEFENSA (Tanca vincle)"
+  return "OBERTURA_SENSORIAL"`;
+          } else if (key.endsWith('cardio')) {
+            elPseudocode.textContent =
+`# SUBSISTEMA CARDIORESPIRATORI — ${orgName}
+def cardiorespiratori():
+  batec_bpm = ${Math.round(state.bpm)}
+  oxigen    = ${org.oxygen.toFixed(2)}
+  ressonancia_cor = ${state.proximity.toFixed(2)}
+  # Sincronitza batec amb la parella
+  return oxigen * ressonancia_cor`;
+          } else if (key.endsWith('digestiu')) {
+            elPseudocode.textContent =
+`# SUBSISTEMA DIGESTIU — ${orgName}
+def digestiu_metabolic(aliment):
+  eficiencia = ${(1 - org.stress * 0.62).toFixed(2)}
+  energia    = ${org.energy.toFixed(2)}
+  # Alimenta la pelvis i els 5 sistemes
+  return energia`;
+          } else if (key.endsWith('endocri')) {
+            elPseudocode.textContent =
+`# SUBSISTEMA ENDOCRÍ — ${orgName}
+def endocri_hormonal():
+  equilibri = ${org.endocrine.toFixed(2)}
+  oxitocina = ${(state.loveConvergence * 0.95).toFixed(2)}
+  # Calma l'estrès i repara teixits
+  return oxitocina`;
+          } else if (key.endsWith('muscular')) {
+            elPseudocode.textContent =
+`# SUBSISTEMA MUSCULAR — ${orgName}
+def musculoesqueletic():
+  energia    = ${org.energy.toFixed(2)}
+  proximitat = ${state.proximity.toFixed(2)}
+  # Permet l'apropament físic i el tacte
+  return apropament(proximitat)`;
+          } else {
+            elPseudocode.textContent =
+`# SISTEMA SEXUAL / PÈLVIC — ${orgName}
+def sistema_sexual_pelvic():
+  carrega_vital = ${org.sexualCharge.toFixed(2)}
+  atraccio      = ${state.attraction.toFixed(2)}
+  # Punt on convergeixen els 5 sistemes
+  projectar_cap_a_parella(carrega_vital * atraccio)`;
+          }
+        }
+      }
+
+      // Sliders i botons
+      const sAttraction = document.getElementById('slider-attraction');
+      const sEnergy = document.getElementById('slider-energy');
+      const sStress = document.getElementById('slider-stress');
+      const sProximity = document.getElementById('slider-proximity');
+
+      function syncInputs() {
+        state.attraction = parseFloat(sAttraction.value);
+        state.foodEnergy = parseFloat(sEnergy.value);
+        state.externalStress = parseFloat(sStress.value);
+        state.proximity = parseFloat(sProximity.value);
+
+        document.getElementById('val-attraction').textContent = state.attraction.toFixed(2);
+        document.getElementById('val-energy').textContent = state.foodEnergy.toFixed(2);
+        document.getElementById('val-stress').textContent = state.externalStress.toFixed(2);
+        document.getElementById('val-proximity').textContent = state.proximity.toFixed(2);
+      }
+
+      [sAttraction, sEnergy, sStress, sProximity].forEach(el => {
+        if (el) el.addEventListener('input', syncInputs);
+      });
+
+      document.querySelectorAll('.btn-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-preset');
+          if (mode === 'love') {
+            sAttraction.value = '0.96';
+            sEnergy.value = '0.90';
+            sStress.value = '0.10';
+            sProximity.value = '0.95';
+            addLog('Escenari activat: Convergència plena cap a l’Amor Sexual.', '#f0abfc');
+          } else if (mode === 'balanced') {
+            sAttraction.value = '0.68';
+            sEnergy.value = '0.75';
+            sStress.value = '0.28';
+            sProximity.value = '0.70';
+            addLog('Escenari activat: Estat d’equilibri dinàmic.', '#7dd3fc');
+          } else if (mode === 'stress') {
+            sAttraction.value = '0.45';
+            sEnergy.value = '0.50';
+            sStress.value = '0.88';
+            sProximity.value = '0.35';
+            addLog('Alerta: Crisi d’estrès bloqueja la convergència relacional.', '#fde68a');
+          }
+          syncInputs();
+        });
+      });
+
+      const btnReset = document.getElementById('btn-reset');
+      if (btnReset) {
+        btnReset.addEventListener('click', () => {
+          sAttraction.value = '0.85';
+          sEnergy.value = '0.80';
+          sStress.value = '0.18';
+          sProximity.value = '0.82';
+          state.loveConvergence = 0.45;
+          syncInputs();
+          addLog('Paràmetres reiniciats.', '#94a3b8');
+        });
+      }
+
+      const btnAudio = document.getElementById('btn-audio');
+      if (btnAudio) {
+        btnAudio.addEventListener('click', () => {
+          const isOn = audioEngine.toggle();
+          const dot = document.getElementById('audio-dot');
+          const txt = document.getElementById('audio-btn-text');
+          if (isOn) {
+            btnAudio.classList.add('active');
+            if (dot) dot.style.background = '#34d399';
+            if (txt) txt.textContent = 'Àudio Generatiu Actiu';
+            addLog('Sintetitzador biològic i batec cardíac activats.', '#6ee7b7');
+          } else {
+            btnAudio.classList.remove('active');
+            if (dot) dot.style.background = '#94a3b8';
+            if (txt) txt.textContent = 'Activar Àudio Generatiu';
+          }
+        });
+      }
+
+      // Selecció de nodes fent clic o toc al Canvas
+      function handleCanvasPointer(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        for (let i = hitTargets.length - 1; i >= 0; i--) {
+          const target = hitTargets[i];
+          const dist = Math.hypot(x - target.x, y - target.y);
+          if (dist <= target.r) {
+            const n = target.node;
+            state.selectedNodeKey = n.key;
+            document.getElementById('inspector-badge').textContent = `${n.organism.toUpperCase()} • ${n.tag}`;
+            document.getElementById('inspector-title').textContent = n.fullName;
+            document.getElementById('inspector-desc').textContent = n.desc;
+            document.getElementById('inspector-input').textContent = n.input;
+            document.getElementById('inspector-output').textContent = n.output;
+            updateHUDAndCode();
+            break;
+          }
+        }
+      }
+
+      canvas.addEventListener('click', (e) => handleCanvasPointer(e.clientX, e.clientY));
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          handleCanvasPointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      // =========================================================================
+      // 7. ARRENCADA IMMEDIATA I BUCLE PRINCIPAL (REQUESTANIMATIONFRAME)
+      // =========================================================================
+      let lastTime = performance.now();
+
+      function loop(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        try {
+          stepSimulation(dt);
+          renderScene();
+          updateHUDAndCode();
+        } catch (err) {
+          const statusEl = document.getElementById('engine-status-text');
+          if (statusEl) statusEl.textContent = 'Error: ' + err.message;
+        }
+
+        requestAnimationFrame(loop);
+      }
+
+      function boot() {
+        syncInputs();
+        updateCanvasSize();
+        addLog('Motor biològic iniciat: siluetes Home (x₁) i Dona (x₂) actives.', '#34d399');
+        requestAnimationFrame(loop);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
